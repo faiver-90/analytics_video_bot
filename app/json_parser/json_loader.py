@@ -10,9 +10,7 @@ from app.db import get_session
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Загрузка JSON с видео и снапшотами в БД"
-    )
+    parser = argparse.ArgumentParser(description="Загрузка JSON с видео и снапшотами в БД")
     parser.add_argument(
         "--json-path",
         required=True,
@@ -125,11 +123,7 @@ async def load_data(json_path: str) -> None:
 
             video_id = video["id"]  # здесь может быть UUID-строка — ок
 
-            snapshots = (
-                video.get("snapshots")
-                or video.get("video_snapshots")
-                or []
-            )
+            snapshots = video.get("snapshots") or video.get("video_snapshots") or []
 
             video_params: dict[str, Any] = {
                 "id": video_id,

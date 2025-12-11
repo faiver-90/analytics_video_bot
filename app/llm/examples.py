@@ -14,9 +14,7 @@ EXAMPLES = [
             "target": "videos",
             "metric": "count",
             "field": "id",
-            "filters": [
-                {"field": "views_count", "op": "gt", "value": 100000, "value_to": None}
-            ],
+            "filters": [{"field": "views_count", "op": "gt", "value": 100000, "value_to": None}],
         },
     },
     {

@@ -3,14 +3,15 @@ from datetime import datetime
 from app.schemas import Filter
 
 _DATE_FORMATS = [
-    "%Y-%m-%d",   # 2025-11-27
-    "%d.%m.%Y",   # 27.11.2025
-    "%d.%m.%y",   # 27.11.25
-    "%d/%m/%Y",   # 27/11/2025
-    "%d/%m/%y",   # 27/11/25
+    "%Y-%m-%d",  # 2025-11-27
+    "%d.%m.%Y",  # 27.11.2025
+    "%d.%m.%y",  # 27.11.25
+    "%d/%m/%Y",  # 27/11/2025
+    "%d/%m/%y",  # 27/11/25
 ]
 ID_FIELDS = {"id", "creator_id", "video_id"}
 DATETIME_FIELDS = {"created_at", "video_created_at"}
+
 
 def _parse_date(value: str | datetime | int) -> datetime:
     """Пытаемся распарсить строку в datetime по нескольким форматам."""

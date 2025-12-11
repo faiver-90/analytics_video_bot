@@ -27,7 +27,8 @@ async def handle_start(message: Message) -> None:
         "— Сколько всего видео есть в системе?
 "
         "— На сколько просмотров в сумме выросли все видео 28 ноября 2025?"
-    """)
+    """
+    )
 
 
 async def handle_text(message: Message) -> None:
