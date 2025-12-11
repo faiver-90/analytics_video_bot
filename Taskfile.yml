@@ -1,0 +1,44 @@
+version: "3"
+
+
+tasks:
+   # ======================
+  # Lint / type-check / tests
+  # ======================
+  lint:
+    desc: "Проверка стиля кода через ruff"
+    cmds:
+      - poetry run ruff check app tests
+
+  lint-fix:
+    desc: "Автофикс проблем ruff где возможно"
+    cmds:
+      - poetry run ruff check . --fix
+
+  type-check:
+    desc: "Статическая проверка типов через mypy"
+    cmds:
+      - poetry run mypy .
+
+  test:
+    desc: "Запуск тестов (pytest)"
+    cmds:
+      - poetry run pytest -q
+
+
+  # ===== Git commit with Ruff + push =====
+  commit:
+    desc: "Format with Ruff, commit with message, and push"
+    vars:
+      MSG: '{{.CLI_ARGS}}'
+    preconditions:
+      - sh: 'test -n "{{.MSG}}"'
+        msg: 'Ошибка: Не указан комментарий. Использование: task commit -- "комментарий"'
+    cmds:
+      - "poetry run ruff format ."
+      - "poetry run ruff check . --fix"
+      - "mypy ."
+      - "git add ."
+      - 'git commit -m "{{.MSG}}" --no-verify'
+      - "git push"
+      - 'echo "Коммит успешно выполнен и отправлен."'
