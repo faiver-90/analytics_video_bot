@@ -14,13 +14,11 @@ class Settings(BaseSettings):
         alias="CEREBRAS_BASE_URL",
     )
     cerebras_model: str = Field(
-        default="cerebras-GPT-model-13B-v0.2.3",
+        default="llama-3.3-70b",
         alias="CEREBRAS_MODEL",
     )
     model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        case_sensitive=False,
+        env_file=".env", env_file_encoding="utf-8", case_sensitive=False, extra="ignore"
     )
 
 

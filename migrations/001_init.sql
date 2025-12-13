@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS videos;
+DROP TABLE IF EXISTS videos CASCADE;
 
 CREATE TABLE videos (
     id               TEXT PRIMARY KEY,

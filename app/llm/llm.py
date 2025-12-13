@@ -26,7 +26,6 @@ def _build_messages(user_text: str) -> list[dict[str, Any]]:
 
 def interpret_query(user_text: str) -> QuerySpec:
     messages = _build_messages(user_text)
-
     completion = _client.chat.completions.create(
         model=settings.cerebras_model,
         messages=messages,

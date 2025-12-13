@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: analytics-postgres
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    image: postgres:16
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./migrations/001_init.sql:/migrations/001_init.sql:ro
+    command: >
+      bash -lc '
+        set -euo pipefail;
+        echo "=== migrations container ===";
+        echo "DB: $POSTGRES_HOST:$POSTGRES_PORT/$POSTGRES_DB user=$POSTGRES_USER";
+        export PGPASSWORD="$POSTGRES_PASSWORD";
+        psql -h "$POSTGRES_HOST" -p "$POSTGRES_PORT" -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f /migrations/001_init.sql;
+        psql -h "$POSTGRES_HOST" -p "$POSTGRES_PORT" -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c "\dt";
+      '
+    restart: "no"
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: analytics-bot
+    environment:
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      NO_PROXY: "localhost,127.0.0.1,postgres"
+    env_file:
+      - .env
+    command: [ "python", "-m", "app.bot" ]
+    restart: unless-stopped
+
+  load_json:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: analytics-load-json
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./videos.json:/data/videos.json:ro
+    entrypoint: ["python", "-m", "app.json_parser.json_loader"]
+    command: ["--json-path", "/data/videos.json"]
+    restart: "no"
+
+volumes:
+  pg_data:
