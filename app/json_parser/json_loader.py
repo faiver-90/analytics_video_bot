@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import text
 
-from app.db import get_session
+from app.db.db import get_session
 
 
 def parse_args() -> argparse.Namespace:

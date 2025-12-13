@@ -6,6 +6,7 @@ EXAMPLES = [
             "metric": "count",
             "field": "id",
             "filters": [],
+            "join_videos": False,
         },
     },
     {
@@ -15,6 +16,7 @@ EXAMPLES = [
             "metric": "count",
             "field": "id",
             "filters": [{"field": "views_count", "op": "gt", "value": 100000, "value_to": None}],
+            "join_videos": False,
         },
     },
     {
@@ -31,6 +33,7 @@ EXAMPLES = [
                     "value_to": "2025-11-28",
                 }
             ],
+            "join_videos": False,
         },
     },
     {
@@ -48,6 +51,7 @@ EXAMPLES = [
                 },
                 {"field": "delta_views_count", "op": "gt", "value": 0, "value_to": None},
             ],
+            "join_videos": False,
         },
     },
     {
@@ -69,13 +73,32 @@ EXAMPLES = [
                     "value": "2025-11-05",
                     "value_to": "2025-11-05",
                 },
+                {"field": "views_count", "op": "gt", "value": 100000, "value_to": None},
+            ],
+            "join_videos": False,
+        },
+    },
+    {
+        "user": "На сколько просмотров суммарно выросли все видео креатора с id cd87be38b50b4fdd8342bb3c383f3c7d в промежутке с 10:00 до 15:00 28 ноября 2025 года? Нужно сложить изменения просмотров между замерами, попадающими в этот интервал",
+        "json": {
+            "target": "snapshots",
+            "metric": "sum",
+            "field": "delta_views_count",
+            "filters": [
                 {
-                    "field": "views_count",
-                    "op": "gt",
-                    "value": 100000,
+                    "field": "videos.creator_id",
+                    "op": "eq",
+                    "value": "cd87be38b50b4fdd8342bb3c383f3c7d",
                     "value_to": None,
                 },
+                {
+                    "field": "created_at",
+                    "op": "between",
+                    "value": "2025-11-28 10:00",
+                    "value_to": "2025-11-28 15:00",
+                },
             ],
+            "join_videos": True,
         },
     },
 ]

@@ -24,6 +24,14 @@ class Op(str, Enum):
 
 
 class Filter(BaseModel):
+    """
+    field может быть:
+      - "creator_id"
+      - "created_at"
+      - "videos.creator_id"
+      - "video_snapshots.created_at"
+    """
+
     field: str
     op: Op
     value: int | str
@@ -31,7 +39,16 @@ class Filter(BaseModel):
 
 
 class QuerySpec(BaseModel):
+    """
+    join_videos:
+      - False: обычный запрос к одной таблице
+      - True: разрешаем JOIN video_snapshots -> videos (когда target=snapshots),
+              чтобы фильтровать по videos.creator_id и т.п.
+    """
+
     target: Target
     metric: Metric
     field: str
     filters: list[Filter] = Field(default_factory=list)
+
+    join_videos: bool = False

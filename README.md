@@ -74,8 +74,8 @@ psql -d video_analytics -f migrations/001_init.sql
 Файл `videos.json` должен содержать массив объектов `videos` с вложенным массивом почасовых снапшотов.
 
 ```bash
-python -m app.loader --json-path ./videos.json
-```
+ python -m app.json_parser.json_loader --json-path ./videos.json
+ ```
 
 Скрипт:
 
